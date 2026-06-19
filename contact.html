@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — ShopLux</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-white transition-colors duration-300">
+
+<nav class="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <a href="index.html" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-2"><i class="fas fa-bag-shopping"></i> ShopLux</a>
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
+      <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+      <a href="shop.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Shop</a>
+      <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+      <a href="contact.html" class="text-indigo-600 dark:text-indigo-400">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="DarkMode.toggle()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-lg"><span class="dark-icon">🌙</span></button>
+      <a href="cart.html" class="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"><i class="fas fa-shopping-cart text-gray-600 dark:text-gray-300"></i><span class="cart-badge hidden absolute -top-1 -right-1 bg-indigo-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span></a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-gradient text-white py-16 text-center">
+  <div class="max-w-2xl mx-auto px-4">
+    <h1 class="text-4xl font-extrabold mb-3">Get In Touch</h1>
+    <p class="text-white/80">We're here to help. Reach out and we'll get back to you as soon as possible.</p>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+    <!-- Contact Info -->
+    <div class="lg:col-span-2 space-y-5">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 flex items-start gap-4">
+        <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-map-marker-alt text-indigo-600 dark:text-indigo-400"></i>
+        </div>
+        <div>
+          <h3 class="font-bold mb-1 dark:text-white">Address</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">123 Commerce Ave, New York, NY 10001, USA</p>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 flex items-start gap-4">
+        <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-phone text-green-600 text-sm"></i>
+        </div>
+        <div>
+          <h3 class="font-bold mb-1 dark:text-white">Phone</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">+1 (555) 123-4567</p>
+          <p class="text-xs text-gray-400">Mon–Fri 9am–6pm EST</p>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 flex items-start gap-4">
+        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-envelope text-purple-600 text-sm"></i>
+        </div>
+        <div>
+          <h3 class="font-bold mb-1 dark:text-white">Email</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">support@shoplux.com</p>
+          <p class="text-xs text-gray-400">We reply within 24 hours</p>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h3 class="font-bold mb-3 dark:text-white">Follow Us</h3>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 bg-indigo-100 dark:bg-indigo-900/30 hover:bg-indigo-200 dark:hover:bg-indigo-900/60 rounded-xl flex items-center justify-center transition-colors"><i class="fab fa-instagram text-indigo-600 dark:text-indigo-400 text-sm"></i></a>
+          <a href="#" class="w-9 h-9 bg-indigo-100 dark:bg-indigo-900/30 hover:bg-indigo-200 dark:hover:bg-indigo-900/60 rounded-xl flex items-center justify-center transition-colors"><i class="fab fa-twitter text-indigo-600 dark:text-indigo-400 text-sm"></i></a>
+          <a href="#" class="w-9 h-9 bg-indigo-100 dark:bg-indigo-900/30 hover:bg-indigo-200 dark:hover:bg-indigo-900/60 rounded-xl flex items-center justify-center transition-colors"><i class="fab fa-facebook text-indigo-600 dark:text-indigo-400 text-sm"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="lg:col-span-3">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h2 class="text-xl font-bold mb-6 dark:text-white">Send Us a Message</h2>
+        <form id="contact-form" onsubmit="handleContact(event)">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-medium mb-1.5 dark:text-gray-200">Full Name *</label>
+              <input type="text" required class="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 text-sm outline-none dark:bg-gray-700 dark:text-white focus:border-indigo-400 transition-colors" placeholder="John Doe">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1.5 dark:text-gray-200">Email Address *</label>
+              <input type="email" required class="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 text-sm outline-none dark:bg-gray-700 dark:text-white focus:border-indigo-400 transition-colors" placeholder="john@example.com">
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-1.5 dark:text-gray-200">Subject *</label>
+            <select required class="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 text-sm outline-none dark:bg-gray-700 dark:text-white focus:border-indigo-400 transition-colors">
+              <option value="">Select a topic</option>
+              <option>Order Issue</option>
+              <option>Return / Refund</option>
+              <option>Product Question</option>
+              <option>Shipping Question</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-1.5 dark:text-gray-200">Order Number (optional)</label>
+            <input type="text" class="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 text-sm outline-none dark:bg-gray-700 dark:text-white focus:border-indigo-400 transition-colors" placeholder="e.g. SL-48291">
+          </div>
+          <div class="mb-6">
+            <label class="block text-sm font-medium mb-1.5 dark:text-gray-200">Message *</label>
+            <textarea required rows="5" class="w-full border border-gray-200 dark:border-gray-600 rounded-xl px-4 py-2.5 text-sm outline-none dark:bg-gray-700 dark:text-white focus:border-indigo-400 transition-colors resize-none" placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+            <i class="fas fa-paper-plane text-sm"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+  <p>© 2025 ShopLux. All rights reserved. | <a href="index.html" class="text-indigo-400 hover:underline">Home</a> · <a href="shop.html" class="text-indigo-400 hover:underline">Shop</a> · <a href="about.html" class="text-indigo-400 hover:underline">About</a></p>
+</footer>
+
+<button id="back-to-top" class="hidden fixed bottom-6 right-6 z-50 w-11 h-11 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg flex items-center justify-center">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function handleContact(e) {
+    e.preventDefault();
+    showToast('Message sent! We\'ll get back to you within 24 hours.', 'success');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

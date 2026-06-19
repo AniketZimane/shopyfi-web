@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — ShopLux</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-white transition-colors duration-300">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-2"><i class="fas fa-bag-shopping"></i> ShopLux</a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
+        <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+        <a href="shop.html" class="text-indigo-600 dark:text-indigo-400">Shop</a>
+        <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </div>
+      <div class="hidden md:flex items-center bg-gray-100 dark:bg-gray-800 rounded-full px-3 py-1.5 gap-2 w-64">
+        <i class="fas fa-search text-gray-400 text-sm"></i>
+        <input id="search-input" type="text" placeholder="Search products..." class="bg-transparent outline-none text-sm w-full dark:text-white placeholder-gray-400">
+        <button id="search-btn" class="text-indigo-600 text-sm font-medium">Go</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="DarkMode.toggle()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-lg"><span class="dark-icon">🌙</span></button>
+        <a href="wishlist.html" class="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"><i class="fas fa-heart text-gray-600 dark:text-gray-300"></i><span class="wishlist-badge hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span></a>
+        <a href="cart.html" class="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"><i class="fas fa-shopping-cart text-gray-600 dark:text-gray-300"></i><span class="cart-badge hidden absolute -top-1 -right-1 bg-indigo-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span></a>
+        <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100"><i class="fas fa-bars text-gray-600"></i></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-gray-100 dark:border-gray-800 pt-3 space-y-2 text-sm">
+      <a href="index.html" class="block px-2 py-1.5">Home</a>
+      <a href="shop.html" class="block px-2 py-1.5 text-indigo-600">Shop</a>
+      <a href="about.html" class="block px-2 py-1.5">About</a>
+      <a href="contact.html" class="block px-2 py-1.5">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+  <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+    <a href="index.html" class="hover:text-indigo-600">Home</a>
+    <i class="fas fa-chevron-right text-xs"></i>
+    <span class="text-gray-800 dark:text-white font-medium">Shop</span>
+  </nav>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <div class="flex flex-col md:flex-row gap-8">
+
+    <!-- SIDEBAR FILTERS -->
+    <aside class="w-full md:w-64 flex-shrink-0">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 sticky top-20">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-gray-800 dark:text-white">Filters</h3>
+          <button onclick="clearFilters()" class="text-indigo-600 text-xs hover:underline">Clear All</button>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="mb-5">
+          <h4 class="font-semibold text-sm mb-3 dark:text-gray-200">Category</h4>
+          <div id="category-filters" class="space-y-2"></div>
+        </div>
+
+        <!-- Price Range -->
+        <div class="mb-5">
+          <h4 class="font-semibold text-sm mb-3 dark:text-gray-200">Price Range</h4>
+          <input type="range" id="price-range" min="0" max="300" value="300" class="w-full" oninput="document.getElementById('price-display').textContent='$0 – $'+this.value; applyFilters()">
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" id="price-display">$0 – $300</p>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="mb-5">
+          <h4 class="font-semibold text-sm mb-3 dark:text-gray-200">Minimum Rating</h4>
+          <div id="rating-filters" class="space-y-2"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1">
+      <!-- Sort & Results Bar -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
+        <div>
+          <h1 class="text-xl font-bold dark:text-white" id="shop-title">All Products</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400" id="results-count">Showing all products</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="sort-select" onchange="applyFilters()" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm outline-none dark:text-white">
+            <option value="popularity">Most Popular</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="newest">Newest</option>
+          </select>
+          <div class="flex gap-1">
+            <button onclick="setView('grid')" id="grid-btn" class="w-9 h-9 bg-indigo-600 text-white rounded-lg flex items-center justify-center"><i class="fas fa-th-large text-sm"></i></button>
+            <button onclick="setView('list')" id="list-btn" class="w-9 h-9 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg flex items-center justify-center"><i class="fas fa-list text-sm"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      <div id="no-results" class="hidden text-center py-20">
+        <i class="fas fa-search text-5xl text-gray-300 dark:text-gray-600 mb-4"></i>
+        <h3 class="text-xl font-semibold dark:text-white mb-2">No products found</h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Try adjusting your filters</p>
+        <button onclick="clearFilters()" class="bg-indigo-600 text-white px-6 py-2 rounded-full text-sm">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Back to Top -->
+<button id="back-to-top" class="hidden fixed bottom-6 right-6 z-50 w-11 h-11 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg flex items-center justify-center transition-all">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let activeCategory = '';
+  let activeRating = 0;
+  let currentView = 'grid';
+
+  // Read URL params
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('category')) activeCategory = params.get('category');
+  if (params.get('search')) {
+    document.getElementById('search-input').value = params.get('search');
+    document.getElementById('shop-title').textContent = `Search: "${params.get('search')}"`;
+  }
+  if (params.get('sort')) document.getElementById('sort-select').value = params.get('sort');
+
+  // Build category filters
+  document.getElementById('category-filters').innerHTML = categories.map(cat => `
+    <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+      <input type="checkbox" class="cat-filter accent-indigo-600 rounded" value="${cat}" ${cat === activeCategory ? 'checked' : ''} onchange="activeCategory = this.checked ? this.value : ''; document.querySelectorAll('.cat-filter').forEach(c => { if(c!==this) c.checked=false; }); applyFilters()">
+      <span>${cat}</span>
+    </label>`).join('');
+
+  // Build rating filters
+  document.getElementById('rating-filters').innerHTML = [4,3,2,1].map(r => `
+    <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-600 dark:text-gray-300">
+      <input type="radio" name="rating" class="accent-indigo-600" value="${r}" ${activeRating===r?'checked':''} onchange="activeRating=${r}; applyFilters()">
+      <span>${'★'.repeat(r)}${'☆'.repeat(5-r)} & up</span>
+    </label>`).join('');
+
+  function applyFilters() {
+    const grid = document.getElementById('product-grid');
+    const search = document.getElementById('search-input').value.toLowerCase();
+    const maxPrice = parseInt(document.getElementById('price-range').value);
+    const sort = document.getElementById('sort-select').value;
+
+    let filtered = products.filter(p => {
+      const price = parseFloat(getDiscountedPrice(p.price, p.discount));
+      return (!activeCategory || p.category === activeCategory)
+        && (!search || p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search))
+        && price <= maxPrice
+        && p.rating >= activeRating;
+    });
+
+    const sorters = {
+      'price-low': (a,b) => parseFloat(getDiscountedPrice(a.price,a.discount)) - parseFloat(getDiscountedPrice(b.price,b.discount)),
+      'price-high': (a,b) => parseFloat(getDiscountedPrice(b.price,b.discount)) - parseFloat(getDiscountedPrice(a.price,a.discount)),
+      'rating': (a,b) => b.rating - a.rating,
+      'newest': (a,b) => (b.newest?1:0) - (a.newest?1:0),
+      'popularity': (a,b) => b.popularity - a.popularity
+    };
+    if (sorters[sort]) filtered.sort(sorters[sort]);
+
+    const title = activeCategory || (search ? `"${search}"` : 'All Products');
+    document.getElementById('shop-title').textContent = title;
+    document.getElementById('results-count').textContent = `${filtered.length} product${filtered.length!==1?'s':''} found`;
+
+    const noResults = document.getElementById('no-results');
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      noResults.classList.remove('hidden');
+    } else {
+      noResults.classList.add('hidden');
+      const cols = currentView === 'list' ? 'grid-cols-1' : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
+      grid.className = `grid ${currentView === 'list' ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'} gap-5`;
+      grid.innerHTML = filtered.map(p => productCard(p)).join('');
+    }
+  }
+
+  function setView(v) {
+    currentView = v;
+    document.getElementById('grid-btn').className = `w-9 h-9 rounded-lg flex items-center justify-center ${v==='grid'?'bg-indigo-600 text-white':'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300'}`;
+    document.getElementById('list-btn').className = `w-9 h-9 rounded-lg flex items-center justify-center ${v==='list'?'bg-indigo-600 text-white':'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300'}`;
+    applyFilters();
+  }
+
+  function clearFilters() {
+    activeCategory = '';
+    activeRating = 0;
+    document.querySelectorAll('.cat-filter').forEach(c => c.checked = false);
+    document.querySelectorAll('input[name="rating"]').forEach(r => r.checked = false);
+    document.getElementById('price-range').value = 300;
+    document.getElementById('price-display').textContent = '$0 – $300';
+    document.getElementById('search-input').value = '';
+    applyFilters();
+  }
+
+  // Initial render with skeletons
+  const grid = document.getElementById('product-grid');
+  renderSkeletons(grid, 8);
+  setTimeout(applyFilters, 500);
+</script>
+</body>
+</html>

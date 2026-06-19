@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopLux — Premium E-Commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 50:'#eef2ff',500:'#6366f1',600:'#4f46e5',700:'#4338ca' } } } } }</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-white transition-colors duration-300">
+
+<!-- NAVBAR -->
+<nav id="navbar" class="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+        <i class="fas fa-bag-shopping"></i> ShopLux
+      </a>
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
+        <a href="index.html" class="text-indigo-600 dark:text-indigo-400">Home</a>
+        <a href="shop.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Shop</a>
+        <a href="about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </div>
+      <!-- Search Bar -->
+      <div class="hidden md:flex items-center bg-gray-100 dark:bg-gray-800 rounded-full px-3 py-1.5 gap-2 w-64">
+        <i class="fas fa-search text-gray-400 text-sm"></i>
+        <input id="search-input" type="text" placeholder="Search products..." class="bg-transparent outline-none text-sm w-full dark:text-white placeholder-gray-400">
+        <button id="search-btn" class="text-indigo-600 text-sm font-medium hover:text-indigo-800 transition-colors">Go</button>
+      </div>
+      <!-- Icons -->
+      <div class="flex items-center gap-3">
+        <button onclick="DarkMode.toggle()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-lg"><span class="dark-icon">🌙</span></button>
+        <a href="wishlist.html" class="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+          <i class="fas fa-heart text-gray-600 dark:text-gray-300"></i>
+          <span class="wishlist-badge hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+        </a>
+        <a href="cart.html" class="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+          <i class="fas fa-shopping-cart text-gray-600 dark:text-gray-300"></i>
+          <span class="cart-badge hidden absolute -top-1 -right-1 bg-indigo-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+        </a>
+        <a href="account.html" class="hidden md:flex w-9 h-9 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+          <i class="fas fa-user text-gray-600 dark:text-gray-300"></i>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+          <i class="fas fa-bars text-gray-600 dark:text-gray-300"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-gray-100 dark:border-gray-800 pt-3 space-y-2 text-sm font-medium">
+      <a href="index.html" class="block px-2 py-1.5 text-indigo-600 dark:text-indigo-400">Home</a>
+      <a href="shop.html" class="block px-2 py-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Shop</a>
+      <a href="about.html" class="block px-2 py-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+      <a href="contact.html" class="block px-2 py-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      <a href="account.html" class="block px-2 py-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Account</a>
+      <div class="flex items-center bg-gray-100 dark:bg-gray-800 rounded-full px-3 py-1.5 gap-2 mt-2">
+        <i class="fas fa-search text-gray-400 text-sm"></i>
+        <input type="text" placeholder="Search products..." class="bg-transparent outline-none text-sm w-full dark:text-white placeholder-gray-400">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-gradient dark:hero-gradient-dark text-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 flex flex-col md:flex-row items-center gap-12">
+    <div class="flex-1 text-center md:text-left">
+      <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">🔥 Summer Sale — Up to 50% Off</span>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        Discover Premium<br><span class="text-yellow-300">Style & Quality</span>
+      </h1>
+      <p class="text-lg text-white/80 mb-8 max-w-md mx-auto md:mx-0">Shop the latest trends in electronics, fashion, and lifestyle. Fast shipping, easy returns.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+        <a href="shop.html" class="bg-white text-indigo-700 font-bold px-8 py-3 rounded-full hover:bg-yellow-300 hover:text-indigo-900 transition-all shadow-lg">Shop Now</a>
+        <a href="shop.html?category=Electronics" class="glass text-white font-semibold px-8 py-3 rounded-full hover:bg-white/20 transition-all">View Electronics</a>
+      </div>
+      <div class="flex gap-8 mt-10 justify-center md:justify-start">
+        <div><p class="text-2xl font-extrabold">10K+</p><p class="text-white/70 text-sm">Products</p></div>
+        <div><p class="text-2xl font-extrabold">50K+</p><p class="text-white/70 text-sm">Customers</p></div>
+        <div><p class="text-2xl font-extrabold">4.9★</p><p class="text-white/70 text-sm">Rating</p></div>
+      </div>
+    </div>
+    <div class="flex-1 flex justify-center">
+      <div class="relative">
+        <div class="w-72 h-72 md:w-96 md:h-96 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Hero Product" class="w-56 h-56 md:w-72 md:h-72 object-cover rounded-full shadow-2xl border-4 border-white/30">
+        </div>
+        <div class="absolute -top-4 -right-4 glass rounded-2xl px-4 py-2 text-sm font-semibold shadow-lg">
+          ⚡ Flash Deal Today
+        </div>
+        <div class="absolute -bottom-4 -left-4 glass rounded-2xl px-4 py-2 text-sm font-semibold shadow-lg">
+          🚚 Free Shipping $75+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl p-6 flex items-center gap-4">
+      <i class="fas fa-shipping-fast text-3xl"></i>
+      <div><p class="font-bold">Free Shipping</p><p class="text-sm text-white/80">On orders over $75</p></div>
+    </div>
+    <div class="bg-gradient-to-br from-purple-500 to-pink-600 text-white rounded-2xl p-6 flex items-center gap-4">
+      <i class="fas fa-shield-alt text-3xl"></i>
+      <div><p class="font-bold">Secure Payment</p><p class="text-sm text-white/80">256-bit SSL protection</p></div>
+    </div>
+    <div class="bg-gradient-to-br from-green-500 to-teal-600 text-white rounded-2xl p-6 flex items-center gap-4">
+      <i class="fas fa-undo text-3xl"></i>
+      <div><p class="font-bold">Easy Returns</p><p class="text-sm text-white/80">30-day return policy</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold dark:text-white">Shop by Category</h2>
+    <a href="shop.html" class="text-indigo-600 dark:text-indigo-400 text-sm font-medium hover:underline">View All →</a>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4" id="categories-grid"></div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold dark:text-white">Featured Products</h2>
+    <a href="shop.html" class="text-indigo-600 dark:text-indigo-400 text-sm font-medium hover:underline">View All →</a>
+  </div>
+  <div id="featured-products" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5"></div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="bg-indigo-50 dark:bg-gray-800/50 py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">TRENDING NOW</span>
+      <h2 class="text-2xl font-bold mt-1 dark:text-white">Best Sellers</h2>
+    </div>
+    <div id="best-sellers" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="text-center mb-10">
+    <h2 class="text-2xl font-bold dark:text-white">What Our Customers Say</h2>
+    <p class="text-gray-500 dark:text-gray-400 mt-2">Trusted by 50,000+ happy shoppers</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div class="flex text-yellow-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">"Amazing quality products and lightning-fast delivery. ShopLux is my go-to for everything. Highly recommend!"</p>
+      <div class="flex items-center gap-3">
+        <img src="https://i.pravatar.cc/40?img=1" class="w-10 h-10 rounded-full" alt="Sarah M">
+        <div><p class="font-semibold text-sm dark:text-white">Sarah M.</p><p class="text-xs text-gray-400">Verified Buyer</p></div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div class="flex text-yellow-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">"The headphones I ordered exceeded my expectations. Excellent sound quality and super comfortable. Worth every penny!"</p>
+      <div class="flex items-center gap-3">
+        <img src="https://i.pravatar.cc/40?img=12" class="w-10 h-10 rounded-full" alt="James K">
+        <div><p class="font-semibold text-sm dark:text-white">James K.</p><p class="text-xs text-gray-400">Verified Buyer</p></div>
+      </div>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div class="flex text-yellow-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+      <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">"Great selection, easy checkout, and the packaging was beautiful. Will definitely be shopping here again soon!"</p>
+      <div class="flex items-center gap-3">
+        <img src="https://i.pravatar.cc/40?img=23" class="w-10 h-10 rounded-full" alt="Emily R">
+        <div><p class="font-semibold text-sm dark:text-white">Emily R.</p><p class="text-xs text-gray-400">Verified Buyer</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="hero-gradient dark:hero-gradient-dark text-white py-16">
+  <div class="max-w-2xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-extrabold mb-3">Get 20% Off Your First Order</h2>
+    <p class="text-white/80 mb-8">Subscribe to our newsletter for exclusive deals, new arrivals, and style tips.</p>
+    <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3">
+      <input type="email" id="newsletter-email" placeholder="Enter your email address" required class="flex-1 px-5 py-3 rounded-full text-gray-800 outline-none text-sm">
+      <button type="submit" class="bg-yellow-400 hover:bg-yellow-300 text-indigo-900 font-bold px-8 py-3 rounded-full transition-all shadow-lg">Subscribe</button>
+    </form>
+    <p class="text-white/60 text-xs mt-3">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-400 pt-12 pb-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <a href="index.html" class="text-2xl font-extrabold text-indigo-400 flex items-center gap-2 mb-3"><i class="fas fa-bag-shopping"></i> ShopLux</a>
+        <p class="text-sm leading-relaxed mb-4">Your premium destination for quality products at unbeatable prices.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center transition-colors"><i class="fab fa-instagram text-sm"></i></a>
+          <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center transition-colors"><i class="fab fa-twitter text-sm"></i></a>
+          <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center transition-colors"><i class="fab fa-facebook text-sm"></i></a>
+          <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-indigo-600 rounded-full flex items-center justify-center transition-colors"><i class="fab fa-youtube text-sm"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Shop</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="shop.html" class="hover:text-indigo-400 transition-colors">All Products</a></li>
+          <li><a href="shop.html?category=Electronics" class="hover:text-indigo-400 transition-colors">Electronics</a></li>
+          <li><a href="shop.html?category=Clothing" class="hover:text-indigo-400 transition-colors">Clothing</a></li>
+          <li><a href="shop.html?category=Accessories" class="hover:text-indigo-400 transition-colors">Accessories</a></li>
+          <li><a href="shop.html?sort=newest" class="hover:text-indigo-400 transition-colors">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Support</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="contact.html" class="hover:text-indigo-400 transition-colors">Contact Us</a></li>
+          <li><a href="about.html" class="hover:text-indigo-400 transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Shipping Policy</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Return Policy</a></li>
+          <li><a href="account.html" class="hover:text-indigo-400 transition-colors">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Company</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="about.html" class="hover:text-indigo-400 transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Press</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <p>© 2025 ShopLux. All rights reserved.</p>
+      <div class="flex gap-2 items-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" class="h-5 opacity-60" alt="Visa">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" class="h-5 opacity-60" alt="Mastercard">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="h-5 opacity-60" alt="PayPal">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" class="hidden fixed bottom-6 right-6 z-50 w-11 h-11 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg flex items-center justify-center transition-all">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('navbar-scrolled', window.scrollY > 10);
+  });
+
+  // Render categories
+  const catIcons = { Electronics:'fa-microchip', Clothing:'fa-shirt', Accessories:'fa-glasses', Footwear:'fa-shoe-prints', Bags:'fa-bag-shopping', Sports:'fa-dumbbell', Home:'fa-house' };
+  const catColors = ['from-blue-400 to-indigo-500','from-pink-400 to-rose-500','from-amber-400 to-orange-500','from-green-400 to-teal-500','from-purple-400 to-violet-500','from-cyan-400 to-blue-500','from-red-400 to-pink-500'];
+  document.getElementById('categories-grid').innerHTML = categories.map((cat, i) => `
+    <a href="shop.html?category=${encodeURIComponent(cat)}" class="category-card bg-gradient-to-br ${catColors[i % catColors.length]} text-white rounded-2xl p-4 flex flex-col items-center gap-2 shadow-sm hover:shadow-md">
+      <i class="fas ${catIcons[cat] || 'fa-tag'} text-2xl"></i>
+      <span class="text-xs font-semibold text-center leading-tight">${cat}</span>
+    </a>`).join('');
+
+  // Render featured products (8 highest rated)
+  const featuredEl = document.getElementById('featured-products');
+  renderSkeletons(featuredEl, 8);
+  setTimeout(() => {
+    featuredEl.innerHTML = [...products].sort((a,b) => b.rating - a.rating).slice(0,8).map(p => productCard(p)).join('');
+  }, 600);
+
+  // Render best sellers
+  const bsEl = document.getElementById('best-sellers');
+  renderSkeletons(bsEl, 4);
+  setTimeout(() => {
+    bsEl.innerHTML = [...products].sort((a,b) => b.popularity - a.popularity).slice(0,4).map(p => productCard(p)).join('');
+  }, 800);
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    showToast('🎉 Subscribed! Check your email for your 20% off code.', 'success');
+    document.getElementById('newsletter-email').value = '';
+  }
+</script>
+</body>
+</html>
